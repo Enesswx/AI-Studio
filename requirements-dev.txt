@@ -1,0 +1,10 @@
+-r requirements.txt
+pytest==9.2.0
+ruff==0.17.8
+iniconfig==2.3.1
+pluggy==1.7.0
+Pygments==2.21.0
+# Phase 5 — yalnızca uyumluluk testleri (resmî OpenAI Python istemcisi; Apache-2.0)
+openai==3.74.1
+jiter==0.21.0
+sniffio==1.3.1

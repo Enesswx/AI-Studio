@@ -1,0 +1,24 @@
+[project]
+name = "ai-studio"
+version = "0.10.0"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "sdk/python/tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.format]
+exclude = ["backend/benchmarks/router_dataset_v1.py"]  # dondurulmuş veri seti
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "BLE"]
+ignore = ["S101", "S603", "S607", "B008"]
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S104", "S105", "S106", "S310"]
+"sdk/python/tests/**" = ["S105", "S106", "E501"]
+"scripts/**" = ["S310"]  # URL yalnızca yerel API (main içinde doğrulanır)
+"backend/benchmarks/router_dataset_v1.py" = ["E501"]  # dondurulmuş veri seti: değiştirilmez
